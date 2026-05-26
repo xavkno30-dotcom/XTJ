@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XTJ Guild | Universal Tower Defense X</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#0b1020;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      background:rgba(5,10,20,0.85);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#4cc9ff;
+      letter-spacing:2px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:25px;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav a:hover{
+      color:#4cc9ff;
+    }
+
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 10%;
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content h1{
+      font-size:72px;
+      margin-bottom:20px;
+      color:#4cc9ff;
+      text-shadow:0 0 25px rgba(76,201,255,0.7);
+    }
+
+    .hero-content p{
+      font-size:20px;
+      max-width:850px;
+      margin:auto;
+      line-height:1.8;
+      color:#d6d6d6;
+    }
+
+    .hero-buttons{
+      margin-top:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 32px;
+      margin:10px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary{
+      background:#4cc9ff;
+      color:#04111f;
+    }
+
+    .primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 20px rgba(76,201,255,0.6);
+    }
+
+    .secondary{
+      border:2px solid #4cc9ff;
+      color:#4cc9ff;
+    }
+
+    .secondary:hover{
+      background:#4cc9ff;
+      color:#04111f;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      font-size:42px;
+      margin-bottom:50px;
+      color:#4cc9ff;
+      text-align:center;
+    }
+
+    .guild-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#121a2f;
+      padding:30px;
+      border-radius:18px;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 0 30px rgba(76,201,255,0.15);
+    }
+
+    .card h3{
+      color:#4cc9ff;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .card p{
+      color:#cfcfcf;
+      line-height:1.7;
+    }
+
+    .units{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .unit-card{
+      background:#10192d;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .unit-card:hover{
+      transform:scale(1.03);
+    }
+
+    .unit-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .unit-content{
+      padding:25px;
+    }
+
+    .unit-content h3{
+      color:#4cc9ff;
+      margin-bottom:10px;
+      font-size:28px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#1f335f;
+      color:#8fdfff;
+      margin-bottom:15px;
+      font-size:14px;
+    }
+
+    .stats{
+      margin-top:18px;
+    }
+
+    .stats p{
+      margin-bottom:8px;
+      color:#d4d4d4;
+    }
+
+    .footer{
+      background:#070b16;
+      padding:50px 8%;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer h2{
+      color:#4cc9ff;
+      margin-bottom:15px;
+    }
+
+    .footer p{
+      color:#bdbdbd;
+      line-height:1.7;
+    }
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:48px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero-content p{
+        font-size:16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">XTJ GUILD</div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#guild">Guild</a>
+      <a href="#units">Units</a>
+      <a href="#updates">Updates</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>XTJ GUILD</h1>
+
+      <p>
+        The elite Universal Tower Defense X guild from the KAS School community.
+        XTJ is known for high-level raids, leaderboard pushing, tournament dominance,
+        and mastering every major UTDX update.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#units" class="btn primary">View Units</a>
+        <a href="#join" class="btn secondary">Join Guild</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="guild">
+    <h2 class="section-title">Why XTJ?</h2>
+
+    <div class="guild-grid">
+
+      <div class="card">
+        <h3>Top Ranked Players</h3>
+        <p>
+          XTJ members specialize in Infinite Mode, raids,
+          and update grinding. Our players consistently
+          compete at high leaderboard placements.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Update Strategies</h3>
+        <p>
+          We create optimized strategies for every major UTDX update,
+          including farming routes, raid teams, and trait builds.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>KAS Community</h3>
+        <p>
+          Founded by players from the KAS school community,
+          XTJ combines teamwork, competitive play,
+          and one of the fastest-growing guild systems.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="units">
+    <h2 class="section-title">New Update Units</h2>
+
+    <div class="units">
+
+      <div class="unit-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="unit-content">
+          <span class="tag">BOUNDLESS</span>
+
+          <h3>Roger</h3>
+
+          <p>
+            A legendary pirate unit with devastating AOE attacks,
+            massive critical damage, and map-wide passive boosts.
+          </p>
+
+          <div class="stats">
+            <p><strong>DPS:</strong> 3.2M</p>
+            <p><strong>Range:</strong> 95</p>
+            <p><strong>Passive:</strong> Pirate King's Haki</p>
+            <p><strong>Placement Cost:</strong> $4,500</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="unit-card">
+        <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="unit-content">
+          <span class="tag">SECRET</span>
+
+          <h3>Garp</h3>
+
+          <p>
+            A high-speed physical damage unit capable of stunning bosses
+            and dealing extreme burst punches.
+          </p>
+
+          <div class="stats">
+            <p><strong>DPS:</strong> 2.8M</p>
+            <p><strong>Range:</strong> 60</p>
+            <p><strong>Passive:</strong> Galaxy Impact</p>
+            <p><strong>Placement Cost:</strong> $3,800</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="unit-card">
+        <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="unit-content">
+          <span class="tag">MYTHIC</span>
+
+          <h3>Revolutionary Chief</h3>
+
+          <p>
+            A support-control hybrid unit that weakens enemies
+            while increasing allied attack speed.
+          </p>
+
+          <div class="stats">
+            <p><strong>DPS:</strong> 1.9M</p>
+            <p><strong>Range:</strong> 110</p>
+            <p><strong>Passive:</strong> Revolutionary Aura</p>
+            <p><strong>Placement Cost:</strong> $4,000</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="updates">
+    <h2 class="section-title">Update 3.5 Meta</h2>
+
+    <div class="guild-grid">
+
+      <div class="card">
+        <h3>Best Raid Unit</h3>
+        <p>
+          Roger currently dominates raid content due to his
+          massive AOE range and scaling damage output.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Best Support</h3>
+        <p>
+          Revolutionary Chief has become one of the strongest
+          support units because of his global buffs.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Guild Recommendation</h3>
+        <p>
+          XTJ recommends combining Roger + Garp +
+          speed buffers for the highest Infinite Mode clear rates.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="join" class="footer">
+
+    <h2>Join XTJ Guild</h2>
+
+    <p>
+      Looking for elite teammates, raid groups,
+      and update grinders? XTJ Guild is recruiting active UTDX players
+      from the KAS community and beyond.
+    </p>
+
+    <br>
+
+    <a href="#" class="btn primary">Apply Now</a>
+
+  </section>
+
+</body>
+</html>
